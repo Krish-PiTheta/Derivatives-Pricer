@@ -1,0 +1,504 @@
+{
+  "description": "ILLUSTRATIVE quotes for testing only, not live market data. Replace with your own quotes. Rates in percent; tenors in years.",
+  "collateral": "USD",
+  "currencies": {
+    "USD": {
+      "ois_index": "SOFR",
+      "ois_fixed_freq": 1,
+      "ois": [
+        {
+          "type": "Deposit",
+          "tenor": 0.08333333333333333,
+          "rate": 3.85
+        },
+        {
+          "type": "Deposit",
+          "tenor": 0.25,
+          "rate": 3.8
+        },
+        {
+          "type": "Deposit",
+          "tenor": 0.5,
+          "rate": 3.7
+        },
+        {
+          "type": "OIS",
+          "tenor": 1,
+          "rate": 3.55
+        },
+        {
+          "type": "OIS",
+          "tenor": 2,
+          "rate": 3.4
+        },
+        {
+          "type": "OIS",
+          "tenor": 3,
+          "rate": 3.38
+        },
+        {
+          "type": "OIS",
+          "tenor": 5,
+          "rate": 3.45
+        },
+        {
+          "type": "OIS",
+          "tenor": 7,
+          "rate": 3.55
+        },
+        {
+          "type": "OIS",
+          "tenor": 10,
+          "rate": 3.7
+        },
+        {
+          "type": "OIS",
+          "tenor": 15,
+          "rate": 3.85
+        },
+        {
+          "type": "OIS",
+          "tenor": 20,
+          "rate": 3.9
+        },
+        {
+          "type": "OIS",
+          "tenor": 30,
+          "rate": 3.8
+        }
+      ],
+      "indices": {}
+    },
+    "EUR": {
+      "ois_index": "ESTR",
+      "ois_fixed_freq": 1,
+      "ois": [
+        {
+          "type": "Deposit",
+          "tenor": 0.08333333333333333,
+          "rate": 1.93
+        },
+        {
+          "type": "Deposit",
+          "tenor": 0.25,
+          "rate": 1.92
+        },
+        {
+          "type": "Deposit",
+          "tenor": 0.5,
+          "rate": 1.92
+        },
+        {
+          "type": "OIS",
+          "tenor": 1,
+          "rate": 1.95
+        },
+        {
+          "type": "OIS",
+          "tenor": 2,
+          "rate": 2.0
+        },
+        {
+          "type": "OIS",
+          "tenor": 3,
+          "rate": 2.08
+        },
+        {
+          "type": "OIS",
+          "tenor": 5,
+          "rate": 2.22
+        },
+        {
+          "type": "OIS",
+          "tenor": 7,
+          "rate": 2.35
+        },
+        {
+          "type": "OIS",
+          "tenor": 10,
+          "rate": 2.5
+        },
+        {
+          "type": "OIS",
+          "tenor": 15,
+          "rate": 2.62
+        },
+        {
+          "type": "OIS",
+          "tenor": 20,
+          "rate": 2.62
+        },
+        {
+          "type": "OIS",
+          "tenor": 30,
+          "rate": 2.45
+        }
+      ],
+      "indices": {
+        "EURIBOR6M": {
+          "fixed_freq": 1,
+          "float_freq": 2,
+          "quotes": [
+            {
+              "type": "Fixing",
+              "tenor": 0.5,
+              "rate": 2.12
+            },
+            {
+              "type": "FRA",
+              "start": 0.5,
+              "end": 1.0,
+              "rate": 2.15
+            },
+            {
+              "type": "Swap",
+              "tenor": 2,
+              "rate": 2.22
+            },
+            {
+              "type": "Swap",
+              "tenor": 3,
+              "rate": 2.3
+            },
+            {
+              "type": "Swap",
+              "tenor": 5,
+              "rate": 2.45
+            },
+            {
+              "type": "Swap",
+              "tenor": 7,
+              "rate": 2.58
+            },
+            {
+              "type": "Swap",
+              "tenor": 10,
+              "rate": 2.73
+            },
+            {
+              "type": "Swap",
+              "tenor": 15,
+              "rate": 2.85
+            },
+            {
+              "type": "Swap",
+              "tenor": 20,
+              "rate": 2.85
+            },
+            {
+              "type": "Swap",
+              "tenor": 30,
+              "rate": 2.68
+            }
+          ]
+        }
+      }
+    },
+    "JPY": {
+      "ois_index": "TONA",
+      "ois_fixed_freq": 1,
+      "ois": [
+        {
+          "type": "Deposit",
+          "tenor": 0.08333333333333333,
+          "rate": 0.73
+        },
+        {
+          "type": "Deposit",
+          "tenor": 0.25,
+          "rate": 0.75
+        },
+        {
+          "type": "Deposit",
+          "tenor": 0.5,
+          "rate": 0.8
+        },
+        {
+          "type": "OIS",
+          "tenor": 1,
+          "rate": 0.88
+        },
+        {
+          "type": "OIS",
+          "tenor": 2,
+          "rate": 1.0
+        },
+        {
+          "type": "OIS",
+          "tenor": 3,
+          "rate": 1.1
+        },
+        {
+          "type": "OIS",
+          "tenor": 5,
+          "rate": 1.25
+        },
+        {
+          "type": "OIS",
+          "tenor": 7,
+          "rate": 1.4
+        },
+        {
+          "type": "OIS",
+          "tenor": 10,
+          "rate": 1.6
+        },
+        {
+          "type": "OIS",
+          "tenor": 15,
+          "rate": 1.85
+        },
+        {
+          "type": "OIS",
+          "tenor": 20,
+          "rate": 2.0
+        },
+        {
+          "type": "OIS",
+          "tenor": 30,
+          "rate": 2.2
+        }
+      ],
+      "indices": {
+        "TIBOR6M": {
+          "fixed_freq": 2,
+          "float_freq": 2,
+          "quotes": [
+            {
+              "type": "Fixing",
+              "tenor": 0.5,
+              "rate": 1.0
+            },
+            {
+              "type": "FRA",
+              "start": 0.5,
+              "end": 1.0,
+              "rate": 1.05
+            },
+            {
+              "type": "Swap",
+              "tenor": 2,
+              "rate": 1.15
+            },
+            {
+              "type": "Swap",
+              "tenor": 3,
+              "rate": 1.25
+            },
+            {
+              "type": "Swap",
+              "tenor": 5,
+              "rate": 1.4
+            },
+            {
+              "type": "Swap",
+              "tenor": 7,
+              "rate": 1.55
+            },
+            {
+              "type": "Swap",
+              "tenor": 10,
+              "rate": 1.75
+            },
+            {
+              "type": "Swap",
+              "tenor": 15,
+              "rate": 2.0
+            },
+            {
+              "type": "Swap",
+              "tenor": 20,
+              "rate": 2.15
+            },
+            {
+              "type": "Swap",
+              "tenor": 30,
+              "rate": 2.35
+            }
+          ]
+        }
+      }
+    },
+    "INR": {
+      "ois_index": "MIBOR",
+      "ois_fixed_freq": 2,
+      "ois": [
+        {
+          "type": "Deposit",
+          "tenor": 0.08333333333333333,
+          "rate": 5.5
+        },
+        {
+          "type": "Deposit",
+          "tenor": 0.25,
+          "rate": 5.45
+        },
+        {
+          "type": "Deposit",
+          "tenor": 0.5,
+          "rate": 5.4
+        },
+        {
+          "type": "OIS",
+          "tenor": 1,
+          "rate": 5.35
+        },
+        {
+          "type": "OIS",
+          "tenor": 2,
+          "rate": 5.4
+        },
+        {
+          "type": "OIS",
+          "tenor": 3,
+          "rate": 5.5
+        },
+        {
+          "type": "OIS",
+          "tenor": 5,
+          "rate": 5.7
+        },
+        {
+          "type": "OIS",
+          "tenor": 7,
+          "rate": 5.85
+        },
+        {
+          "type": "OIS",
+          "tenor": 10,
+          "rate": 6.0
+        }
+      ],
+      "indices": {}
+    }
+  },
+  "fx": {
+    "EURUSD": {
+      "spot": 1.16,
+      "forwards": [
+        {
+          "tenor": 0.083333,
+          "outright": 1.16195
+        },
+        {
+          "tenor": 0.25,
+          "outright": 1.16572
+        },
+        {
+          "tenor": 0.5,
+          "outright": 1.17081
+        },
+        {
+          "tenor": 0.75,
+          "outright": 1.17509
+        },
+        {
+          "tenor": 1.0,
+          "outright": 1.17938
+        },
+        {
+          "tenor": 2.0,
+          "outright": 1.19438
+        },
+        {
+          "tenor": 3.0,
+          "outright": 1.20835
+        },
+        {
+          "tenor": 5.0,
+          "outright": 1.23743
+        },
+        {
+          "tenor": 7.0,
+          "outright": 1.26732
+        },
+        {
+          "tenor": 10.0,
+          "outright": 1.31701
+        }
+      ]
+    },
+    "USDJPY": {
+      "spot": 152.0,
+      "forwards": [
+        {
+          "tenor": 0.083333,
+          "outright": 151.568
+        },
+        {
+          "tenor": 0.25,
+          "outright": 150.739
+        },
+        {
+          "tenor": 0.5,
+          "outright": 149.611
+        },
+        {
+          "tenor": 0.75,
+          "outright": 148.621
+        },
+        {
+          "tenor": 1.0,
+          "outright": 147.637
+        },
+        {
+          "tenor": 2.0,
+          "outright": 144.167
+        },
+        {
+          "tenor": 3.0,
+          "outright": 140.906
+        },
+        {
+          "tenor": 5.0,
+          "outright": 134.489
+        },
+        {
+          "tenor": 7.0,
+          "outright": 128.49
+        },
+        {
+          "tenor": 10.0,
+          "outright": 120.095
+        }
+      ]
+    },
+    "USDINR": {
+      "spot": 88.5,
+      "forwards": [
+        {
+          "tenor": 0.083333,
+          "outright": 88.6398
+        },
+        {
+          "tenor": 0.25,
+          "outright": 88.9172
+        },
+        {
+          "tenor": 0.5,
+          "outright": 89.3502
+        },
+        {
+          "tenor": 0.75,
+          "outright": 89.836
+        },
+        {
+          "tenor": 1.0,
+          "outright": 90.3245
+        },
+        {
+          "tenor": 2.0,
+          "outright": 92.5519
+        },
+        {
+          "tenor": 3.0,
+          "outright": 94.9932
+        },
+        {
+          "tenor": 5.0,
+          "outright": 100.2731
+        }
+      ]
+    }
+  }
+}

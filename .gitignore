@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+*:Zone.Identifier
+.DS_Store
+Thumbs.db
+
+# Logs and local output
+*.log
+
+# Your own market quotes: keep them out of the public repo.
+# (The bundled sample in derivpricer/market/data/ is illustrative and is tracked.)
+private/
+quotes/
+*_quotes_private.json
