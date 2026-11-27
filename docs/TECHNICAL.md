@@ -2,7 +2,7 @@
 
 # Derivatives Pricer: Technical Documentation
 
-Version 0.2.0 (Phase 1 Foundation plus the multi-curve builder) · 27 November 2026
+Version 0.3.0 (Phase 1 Foundation, multi-curve builder, Indian market conventions) · 27 November 2026
 
 This document describes the models, numerical methods, conventions, validation and known
 limitations of the `derivpricer` library and its GUI. It is written for quants, model
@@ -25,6 +25,7 @@ are in the [README](../README.md) and the phase plan is in the [Roadmap](ROADMAP
 10. [Known limitations and model risk](#10-known-limitations-and-model-risk)
 11. [Extending the library](#11-extending-the-library)
 12. [References](#12-references)
+13. [Indian market: NSE and CCIL conventions](#13-indian-market-nse-and-ccil-conventions)
 
 ---
 
@@ -445,7 +446,7 @@ res.price, res.premium, res.greeks, res.greeks_total(), res.stderr, res.elapsed
 
 ## 9. Validation
 
-The test suite (`python -m pytest -q`, 65 tests) checks published benchmarks,
+The test suite (`python -m pytest -q`, 83 tests; the 18 Indian-market tests are described in §13.7) checks published benchmarks,
 no-arbitrage identities and cross-engine agreement.
 
 ### 9.1 Published benchmarks
@@ -502,7 +503,7 @@ Price plus all Greeks (11 valuations): FD barrier ≈ 0.3 s, MC barrier ≈ 3.6 
 
 | Area | Limitation | Impact | Planned |
 |---|---|---|---|
-| Dates | Year fractions; no calendars, day counts, spot lags, payment lags | Small errors in discount factors and accruals; OIS/IBOR schedules are idealised | Phase 2 (QuantLib) |
+| Dates | Real dates, calendars and day counts for the Indian market (§13); other currencies still use year fractions | Small errors in discount factors and accruals outside INR; US holidays not populated | Phase 2 |
 | Volatility dynamics | Single implied vol at (K, T) in GBM; smile not in the dynamics | Barriers, digitals and Americans are mispriced when the smile is pronounced (vanna/volga effects absent) | Phase 3 (local vol, Heston, SLV, vanna-volga) |
 | Term structure in Analytic/Tree | T-equivalent constant rates | For barriers and Americans on steep curves, use FD or MC | — |
 | Barrier monitoring | Continuous only | Discretely monitored barriers (daily fixings) are mispriced; Broadie-Glasserman shift not applied | Phase 3 |
@@ -556,3 +557,125 @@ discounting is needed. No code change is required.
 * Ametrano, F. and Bianchetti, M. (2013). Everything You Always Wanted to Know About Multiple Interest Rate Curve Bootstrapping but Were Afraid to Ask. SSRN.
 * Fujii, M., Shimada, Y. and Takahashi, A. (2010). A Note on Construction of Multiple Swap Curves with and without Collateral. *FSA Research Review* 6.
 * Piterbarg, V. (2010). Funding Beyond Discounting: Collateral Agreements and Derivatives Pricing. *Risk* 23(2).
+
+---
+
+## 13. Indian market: NSE and CCIL conventions
+
+`derivpricer/dates.py` adds real dates; `derivpricer/india/` adds Indian calendars, NSE
+contracts, CCIL/FIMMDA rate conventions and an INR curve set. Everything market-specific is
+in **`derivpricer/india/data/india_market.json`**, with a source note per section. Holidays,
+lot sizes and conventions change: verify against current NSE, CCIL, FIMMDA and RBI circulars
+and update the file every year.
+
+### 13.1 Dates and calendars (`dates.py`)
+
+| Item | Implementation |
+|---|---|
+| `Calendar` | Weekends plus named holidays; `years` lists the years whose holiday list is complete. Outside them only weekends are excluded and a `CalendarCoverageWarning` is raised (summarised by `summarise_coverage`). |
+| Business-day conventions | Unadjusted, following, modified following, preceding, modified preceding |
+| Day counts | ACT/365F, ACT/360, ACT/364, 30/360 (bond basis) |
+| Tenors | `ON`, `TN`, `nD`, `nW`, `nM`, `nY`; month arithmetic clamps to month end |
+| Schedules | Generated backward from maturity (short front stub; stubs under 7 days merged) |
+| Curve time axis | ACT/365F years from the valuation date, so dated curves plug into every engine |
+
+Calendars in the configuration:
+
+| Calendar | Contents |
+|---|---|
+| `NSE_FO` | NSE equity / F&O trading holidays (2026: 16 weekday holidays incl. the 15-Jan Maharashtra municipal election) |
+| `NSE_CD` | `NSE_FO` plus currency-segment closures (bank holidays) |
+| `INR_SETTLEMENT` | Mumbai settlement for OIS / FX; proxied by `NSE_CD` |
+| `USD_SETTLEMENT` | Weekends only (not populated) |
+
+### 13.2 NSE option contracts (`india/nse.py`)
+
+| | Index options (NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY) | USDINR options |
+|---|---|---|
+| Style / settlement | European, cash-settled | European, cash-settled in INR at the RBI reference rate |
+| Weekly expiry | NIFTY only: every Tuesday | Friday; not listed in the monthly expiry's week |
+| Monthly expiry | Last Tuesday of the month | Last trading day = 2 business days before the last business day of the month |
+| Holiday rule | Move to the **previous** trading day | Same |
+| Final settlement | Expiry + 1 business day | Expiry + 2 business days (= last business day for monthlies) |
+| Premium settlement | Trade + 1 business day | Trade + 1 business day |
+| Expiry time (for T) | 15:30 | 12:30 |
+| Lot size (config) | 65 / 30 / 60 / 120 | USD 1,000 |
+
+The Tuesday expiry follows SEBI's rule effective 1 September 2025. In 2026 six exchange holidays
+fall on a Tuesday, so the affected NIFTY weeklies and monthlies expire on Monday (tested).
+
+### 13.3 Time to expiry
+
+$T$ is ACT/365 calendar time from the valuation **date-time** to the expiry date at the
+contract's expiry time. Options can therefore be valued intraday, including on expiry day
+(at 12:30 on expiry day a NIFTY option has $T = 3/24$ days). Valuing after the expiry time
+raises an error.
+
+### 13.4 Settlement-timing adjustment
+
+Engines return the value of a payoff paid at expiry, funded today. NSE premium settles
+T+1 and the payoff settles after expiry, so the reported price is
+
+$$V_{reported} = V_{engine}\cdot\frac{P(0,t_{settle})}{P(0,T)}\cdot\frac{1}{P(0,t_{premium})}$$
+
+on the INR discount curve in use. It is a few basis points of the premium (about 1.0003 for a
+weekly NIFTY option) and is shown in the GUI.
+
+### 13.5 INR curves on real dates (`market/dated.py`, `india/curves.py`)
+
+| Curve | Instruments | Conventions (configurable) |
+|---|---|---|
+| MIBOR OIS | `ON` fixing (deposit to next business day), par OIS 1M–10Y | ACT/365F, spot T+1, modified following, `INR_SETTLEMENT`; single payment up to 1Y, semi-annual beyond (FIMMDA) |
+| SOFR OIS | `ON`, par OIS | ACT/360, spot T+2, annual |
+| INR implied (USD collateral) | USDINR spot + forward points (paise) or outrights | Spot T+2 on the joint INR/USD calendar; forward value dates modified following from spot |
+
+The OIS bootstrap solves one pillar per instrument at its end date (Brent, log-linear discount
+factors), with $c\sum_i \tau_i P(t_i) = P(t_s) - P(t_e)$ and accruals in the instrument's day
+count. A start date after the last pillar (T+2 spot after a 1-day fixing) is interpolated
+inside the new segment.
+
+The FX-implied INR curve uses forwards between the spot date and each value date:
+
+$$P^{USD}_{INR}(T) = P^{OIS}_{INR}(t_s)\;\frac{S}{F(T)}\;\frac{P_{USD}(T)}{P_{USD}(t_s)}$$
+
+Discounting choice:
+
+| Trade | INR discount curve |
+|---|---|
+| NSE index options (exchange-cleared, INR) | MIBOR OIS |
+| USDINR options, USD collateral (default) | FX-implied INR curve; the model forward matches the quoted forward |
+| USDINR options, INR collateral | MIBOR OIS |
+
+`IndiaMarket.to_multicurve()` exposes the same curves to the generic multi-curve tooling.
+
+### 13.6 GUI: India (NSE) tab
+
+Valuation date-time, contract, expiry (from the calendar, holiday moves marked `*`), call/put,
+strike, lots; spot, vol, dividend yield; rates from dated quotes (sample or **Load quotes JSON**)
+or flat. Results per unit, per lot and total, with time to expiry, premium and final settlement
+dates, the settlement factor and the curves used. The lower table lists upcoming expiries and
+the calendar's holidays.
+
+### 13.7 Validation (`tests/test_india.py`, 18 tests)
+
+* Calendar rolls, modified following at month end, business-day counting, currency-segment
+  extra closures, coverage warning.
+* Tenors (month-end clamp, `ON`), ACT/365F, ACT/360, 30/360, semi-annual schedule.
+* NIFTY weekly moves to Monday 2-Mar-2026 (Holi); March monthly moves to Monday 30-Mar
+  (Mahavir Jayanti) with settlement 1-Apr; BANKNIFTY monthly-only, November moved to 23-Nov.
+* USDINR: December last trading day 29-Dec, settlement 31-Dec; Christmas weekly moves to 24-Dec;
+  no weekly in the monthly week.
+* Every MIBOR and SOFR OIS quote reprices to $10^{-11}$; MIBOR payment frequency and T+1 spot;
+  every USDINR forward reprices to $10^{-12}$; T+2 FX spot date; the 25 bp sample basis is recovered.
+* NIFTY time to expiry (4.000 days), lot scaling, settlement factor; intraday on expiry day and
+  the expired-option error; USDINR put-call parity on the implied curve; flat-rate mode.
+
+### 13.8 India-specific limitations
+
+* Holiday data covers 2026 only; later dates use weekends only (warned). Add 2027 when NSE
+  publishes it.
+* Mumbai settlement holidays are proxied by the NSE currency segment; US holidays are absent.
+* MIBOR OIS spot lag T+1 and the RBI (not FBIL) reference rate are defaults to be confirmed.
+* Index options use a flat dividend yield; NSE stock options, futures basis, MMIFOR, government
+  securities and T-bills (CCIL securities settlement) are not covered yet.
+* Lot sizes change by circular: keep the configuration file current.

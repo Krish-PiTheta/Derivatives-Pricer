@@ -1,0 +1,133 @@
+{
+  "_about": "ILLUSTRATIVE quotes for testing only, not live market data. Replace with your own (rates in %, USDINR forward points in paise). Quotes are treated as observed on 'valuation_date'.",
+  "valuation_date": "2026-11-27",
+  "MIBOR_OIS": [
+    {
+      "tenor": "ON",
+      "rate": 5.5
+    },
+    {
+      "tenor": "1M",
+      "rate": 5.48
+    },
+    {
+      "tenor": "3M",
+      "rate": 5.45
+    },
+    {
+      "tenor": "6M",
+      "rate": 5.4
+    },
+    {
+      "tenor": "1Y",
+      "rate": 5.35
+    },
+    {
+      "tenor": "2Y",
+      "rate": 5.4
+    },
+    {
+      "tenor": "3Y",
+      "rate": 5.5
+    },
+    {
+      "tenor": "5Y",
+      "rate": 5.7
+    },
+    {
+      "tenor": "7Y",
+      "rate": 5.85
+    },
+    {
+      "tenor": "10Y",
+      "rate": 6.0
+    }
+  ],
+  "SOFR_OIS": [
+    {
+      "tenor": "ON",
+      "rate": 3.88
+    },
+    {
+      "tenor": "1M",
+      "rate": 3.85
+    },
+    {
+      "tenor": "3M",
+      "rate": 3.8
+    },
+    {
+      "tenor": "6M",
+      "rate": 3.7
+    },
+    {
+      "tenor": "1Y",
+      "rate": 3.55
+    },
+    {
+      "tenor": "2Y",
+      "rate": 3.4
+    },
+    {
+      "tenor": "3Y",
+      "rate": 3.38
+    },
+    {
+      "tenor": "5Y",
+      "rate": 3.45
+    },
+    {
+      "tenor": "7Y",
+      "rate": 3.55
+    },
+    {
+      "tenor": "10Y",
+      "rate": 3.7
+    }
+  ],
+  "USDINR": {
+    "spot": 88.5,
+    "forwards": [
+      {
+        "tenor": "1W",
+        "points": 3.09
+      },
+      {
+        "tenor": "1M",
+        "points": 13.66
+      },
+      {
+        "tenor": "2M",
+        "points": 27.48
+      },
+      {
+        "tenor": "3M",
+        "points": 39.89
+      },
+      {
+        "tenor": "6M",
+        "points": 82.45
+      },
+      {
+        "tenor": "9M",
+        "points": 127.35
+      },
+      {
+        "tenor": "1Y",
+        "points": 172.08
+      },
+      {
+        "tenor": "2Y",
+        "points": 397.61
+      },
+      {
+        "tenor": "3Y",
+        "points": 638.92
+      },
+      {
+        "tenor": "5Y",
+        "points": 1155.62
+      }
+    ]
+  }
+}

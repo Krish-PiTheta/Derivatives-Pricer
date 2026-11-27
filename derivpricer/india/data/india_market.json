@@ -1,0 +1,170 @@
+{
+  "_about": "Indian market calendars, contract specifications and conventions used by derivpricer.india. Compiled 2026-11-27 from secondary sources listed per section. VERIFY against the current NSE / CCIL / FIMMDA / RBI circulars and update every year (add the next year's holidays to 'years' and 'holidays').",
+  "calendars": {
+    "NSE_FO": {
+      "description": "NSE equity and equity-derivatives (F&O) trading holidays",
+      "years": [
+        2026
+      ],
+      "source": "NSE 2026 holiday list as reported by smallcase.com and choiceindia.com (15 Jan election holiday per NSE circular, reported by bazaarbaazi.com and eqmint.com)",
+      "holidays": {
+        "2026-01-15": "Municipal Corporation Election (Maharashtra)",
+        "2026-01-26": "Republic Day",
+        "2026-03-03": "Holi",
+        "2026-03-26": "Shri Ram Navami",
+        "2026-03-31": "Shri Mahavir Jayanti",
+        "2026-04-03": "Good Friday",
+        "2026-04-14": "Dr. Baba Saheb Ambedkar Jayanti",
+        "2026-05-01": "Maharashtra Day",
+        "2026-05-28": "Bakri Id",
+        "2026-06-26": "Muharram",
+        "2026-09-14": "Ganesh Chaturthi",
+        "2026-10-02": "Mahatma Gandhi Jayanti",
+        "2026-10-20": "Dussehra",
+        "2026-11-10": "Diwali Balipratipada",
+        "2026-11-24": "Guru Nanak Jayanti",
+        "2026-12-25": "Christmas"
+      }
+    },
+    "NSE_CD": {
+      "description": "NSE currency-derivatives trading holidays (F&O holidays plus bank-holiday closures)",
+      "base": "NSE_FO",
+      "years": [
+        2026
+      ],
+      "source": "marketcalls.in 2026 holiday list (currency-segment extras)",
+      "holidays": {
+        "2026-02-19": "Chhatrapati Shivaji Maharaj Jayanti (currency segment)",
+        "2026-03-19": "Gudi Padwa (currency segment)",
+        "2026-04-01": "Annual bank closing (currency segment)",
+        "2026-08-26": "Currency segment holiday"
+      }
+    },
+    "INR_SETTLEMENT": {
+      "description": "Mumbai settlement holidays for INR money-market, OIS (CCIL) and FX settlement. Proxied by the NSE currency segment, which closes on Mumbai bank holidays. Replace with the RBI/CCIL list for exactness.",
+      "base": "NSE_CD",
+      "years": [
+        2026
+      ],
+      "holidays": {}
+    },
+    "USD_SETTLEMENT": {
+      "description": "US (New York / SOFR) settlement holidays. Not populated: weekends only. Add the SIFMA/Federal Reserve list for exactness.",
+      "years": [],
+      "holidays": {}
+    }
+  },
+  "index_options": {
+    "_source": "Expiry: SEBI rule effective 1 Sep 2025, NSE equity-derivative expiries on Tuesday (algotest.in, quantsapp.com). Lot sizes: January 2026 series revision (oquilia.com, myalgomate.com, Nov 2026).",
+    "NIFTY": {
+      "lot_size": 65,
+      "weekly": true,
+      "monthly": true,
+      "expiry_weekday": "TUE",
+      "calendar": "NSE_FO",
+      "style": "European",
+      "settlement": "cash",
+      "final_settlement_lag": 1,
+      "premium_settlement_lag": 1,
+      "default_dividend_yield": 1.2,
+      "expiry_time": "15:30"
+    },
+    "BANKNIFTY": {
+      "lot_size": 30,
+      "weekly": false,
+      "monthly": true,
+      "expiry_weekday": "TUE",
+      "calendar": "NSE_FO",
+      "style": "European",
+      "settlement": "cash",
+      "final_settlement_lag": 1,
+      "premium_settlement_lag": 1,
+      "default_dividend_yield": 0.8,
+      "expiry_time": "15:30"
+    },
+    "FINNIFTY": {
+      "lot_size": 60,
+      "weekly": false,
+      "monthly": true,
+      "expiry_weekday": "TUE",
+      "calendar": "NSE_FO",
+      "style": "European",
+      "settlement": "cash",
+      "final_settlement_lag": 1,
+      "premium_settlement_lag": 1,
+      "default_dividend_yield": 0.8,
+      "expiry_time": "15:30"
+    },
+    "MIDCPNIFTY": {
+      "lot_size": 120,
+      "weekly": false,
+      "monthly": true,
+      "expiry_weekday": "TUE",
+      "calendar": "NSE_FO",
+      "style": "European",
+      "settlement": "cash",
+      "final_settlement_lag": 1,
+      "premium_settlement_lag": 1,
+      "default_dividend_yield": 0.7,
+      "expiry_time": "15:30"
+    }
+  },
+  "currency_options": {
+    "_source": "NSE currency derivatives contract specification (nseindia.com): European, cash-settled in INR at the RBI reference rate; weekly expiry Friday; monthly final settlement on the last working day, last trading day two working days before it; final settlement T+2. Monthly contracts stop trading at 12:30 on the last trading day.",
+    "USDINR": {
+      "lot_size": 1000,
+      "unit": "USD",
+      "weekly": true,
+      "monthly": true,
+      "weekly_expiry_weekday": "FRI",
+      "monthly_last_trading_offset": 2,
+      "calendar": "NSE_CD",
+      "style": "European",
+      "settlement": "cash",
+      "reference_rate": "RBI",
+      "final_settlement_lag": 2,
+      "premium_settlement_lag": 1,
+      "expiry_time": "12:30"
+    }
+  },
+  "rates": {
+    "MIBOR_OIS": {
+      "_source": "FIMMDA Handbook of Market Practices (consultation 2025) and SORR-OIS note: ACT/365, tenors up to 1Y settle at maturity, longer tenors semi-annually; CFTC MIBOR swap filing: modified following, India calendar. Spot lag T+1 is a default: verify.",
+      "index": "MIBOR",
+      "currency": "INR",
+      "calendar": "INR_SETTLEMENT",
+      "day_count": "ACT/365F",
+      "spot_lag": 1,
+      "business_day": "modified_following",
+      "short_max_years": 1.0,
+      "long_freq_months": 6
+    },
+    "SOFR_OIS": {
+      "_source": "Standard USD SOFR OIS: ACT/360, T+2, annual. US holidays not populated.",
+      "index": "SOFR",
+      "currency": "USD",
+      "calendar": "USD_SETTLEMENT",
+      "day_count": "ACT/360",
+      "spot_lag": 2,
+      "business_day": "modified_following",
+      "short_max_years": 1.0,
+      "long_freq_months": 12
+    },
+    "USDINR_FX": {
+      "_source": "USDINR OTC spot T+2 on the joint Mumbai/New York calendar; forward points in paise.",
+      "calendars": [
+        "INR_SETTLEMENT",
+        "USD_SETTLEMENT"
+      ],
+      "spot_lag": 2,
+      "business_day": "modified_following",
+      "points_divisor": 100
+    }
+  },
+  "market_hours": {
+    "open": "09:15",
+    "close": "15:30",
+    "currency_close": "17:00",
+    "timezone": "Asia/Kolkata"
+  }
+}

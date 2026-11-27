@@ -5,19 +5,21 @@
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 A validated, multi-engine derivatives pricing workbench in Python for FX and equity options, with
-OIS / multi-curve discounting under collateral (USD, EUR, JPY, INR) and a PySide6 desktop GUI.
+OIS / multi-curve discounting under collateral (USD, EUR, JPY, INR), **Indian-market support (NSE
+expiry calendars, CCIL/FIMMDA MIBOR OIS conventions, NSE index and USDINR options on real dates)**
+and a PySide6 desktop GUI.
 
 Every engine is cross-checked against published benchmarks (Hull, Haug) and no-arbitrage
-identities in 65 automated tests. Models, numerics and limitations are documented in
+identities in 83 automated tests. Models, numerics and limitations are documented in
 [docs/TECHNICAL.md](docs/TECHNICAL.md).
 
 ![Results: USDINR up-and-out call priced on the multi-curve set](docs/screenshots/results.png)
 
-| Multi-curve builder | Price vs spot |
-|---|---|
-| ![Multi-curve builder](docs/screenshots/multicurve.png) | ![Chart](docs/screenshots/charts.png) |
+| India (NSE) tab | Multi-curve builder | Price vs spot |
+|---|---|---|
+| ![India NSE tab](docs/screenshots/india_nse.png) | ![Multi-curve builder](docs/screenshots/multicurve.png) | ![Chart](docs/screenshots/charts.png) |
 
-> **Status:** Phase 1 (v0.2.0) of a six-phase [roadmap](docs/ROADMAP.md). A research and
+> **Status:** Phase 1 (v0.3.0) of a six-phase [roadmap](docs/ROADMAP.md). A research and
 > learning tool, not production software: no calendars/day counts yet, smile not in the
 > dynamics, and the bundled market quotes are illustrative.
 
@@ -30,9 +32,17 @@ python -m venv .venv
 pip install -r requirements.txt
 
 python main.py                 # launch the GUI
-python -m pytest -q            # run the 65 benchmark tests
+python -m pytest -q            # run the 83 benchmark tests
 python examples/quickstart.py  # use the library from code
 python examples/multicurve.py  # multi-curve build and FX options on it
+python examples/india_nse.py   # NSE expiries, INR curves, NIFTY and USDINR options
+```
+
+Or install it as a package straight from GitHub:
+
+```bash
+pip install "derivpricer[gui] @ git+https://github.com/Krish-PiTheta/Derivatives-Pricer"
+derivpricer-gui                # launch the GUI
 ```
 
 On Linux or Windows (WSL/WSLg), `./launch_pricer.sh` starts the GUI; it uses `$PRICER_PYTHON`
@@ -81,14 +91,39 @@ derivpricer/          pricing library (no GUI dependency)
   products/           product definitions (payoffs as data)
   engines/            analytic, tree, FD, Monte Carlo
   risk/               Greeks
+  dates.py            calendars, day counts, tenors, schedules
+  india/              NSE contracts, INR curves, data/india_market.json
   pricing.py          engine registry and price() facade
-gui/                  PySide6 application (multicurve_tab.py: Multi-Curve tab)
+gui/                  PySide6 application (multicurve_tab.py, india_tab.py)
 tests/                benchmark tests
-examples/             scripted usage
+examples/             scripted usage (quickstart, multi-curve, India/NSE)
 docs/ROADMAP.md       phase plan
 docs/TECHNICAL.md     technical documentation: models, numerics, conventions, validation, limitations
 main.py               GUI entry point
 ```
+
+## Indian market (NSE / CCIL)
+
+```python
+import datetime as dt
+from derivpricer.india import IndiaMarket, expiries, price_nse_option
+
+exp = expiries("NIFTY", "2026-11-27")[0]          # Tue 01-Dec-2026 weekly (holidays respected)
+mkt = IndiaMarket.sample()                         # or IndiaMarket.from_json("my_inr_quotes.json")
+r = price_nse_option("NIFTY", exp.date, 26000, "Call", spot=26000, vol=0.12, lots=2,
+                     market=mkt, valuation=dt.datetime(2026, 11, 27, 15, 30))
+print(r.price_lot, r.premium, r.greeks_total())
+```
+
+* **Calendars:** NSE F&O and currency-segment holidays, Mumbai settlement; real dates, ACT/365 and
+  other day counts, business-day rolls.
+* **NSE options:** NIFTY weekly (Tuesday) and monthly; BANKNIFTY, FINNIFTY, MIDCPNIFTY monthly;
+  USDINR weekly and monthly. Holidays move expiries to the previous trading day. Lot sizes, T+1/T+2
+  settlement and intraday time to expiry.
+* **INR curves:** MIBOR OIS (ACT/365, T+1, at maturity up to 1Y, semi-annual beyond), SOFR OIS and
+  the USD-collateral INR curve implied from USDINR forward points.
+* **Configuration:** holidays, lot sizes and conventions are in
+  `derivpricer/india/data/india_market.json` with sources. **Verify against current circulars.**
 
 ## Multi-curve builder
 
@@ -114,7 +149,7 @@ live data**: load your own via the GUI (Multi-Curve tab → Load JSON) or
 
 ## Conventions and current limitations
 
-* Expiries are year fractions. Real dates, calendars and day counts arrive with the rates phase (via QuantLib).
+* Generic products use year-fraction expiries; the India module uses real dates, calendars and day counts. Other currencies get dates in Phase 2.
 * Prices are per unit of notional. For FX the price is in domestic currency per unit of foreign currency; the GUI also shows pips and % of foreign notional.
 * Vol is Black implied vol at the strike. Barrier pricing under smile (local or stochastic vol) is Phase 3.
 * The single-curve builder uses annual fixed legs. The multi-curve builder supports OIS, IBOR projection and FX-implied curves, but without day counts, spot lags or payment calendars (Phase 2, QuantLib). Long-dated cross-currency basis swaps are not yet an input: the FX-implied curve extrapolates flat-forward past the last FX forward.

@@ -20,6 +20,7 @@ from derivpricer import (
 from derivpricer.engines import AnalyticEngine
 from derivpricer.risk import compute_greeks
 
+from .india_tab import IndiaTab
 from .multicurve_tab import MultiCurveTab
 from .widgets import PLOT_COLORS, PlotWidget, spin, style_axes
 from .worker import Worker
@@ -249,6 +250,8 @@ class MainWindow(QMainWindow):
         self.mc_tab = MultiCurveTab()
         self.mc_tab.built.connect(self._on_multicurve_built)
         self.tabs.addTab(self.mc_tab, "Multi-Curve")
+        self.india_tab = IndiaTab()
+        self.tabs.addTab(self.india_tab, "India (NSE)")
         return self.tabs
 
     def _build_curve_tab(self):

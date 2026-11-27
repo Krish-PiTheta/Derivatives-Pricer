@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "derivpricer"
+version = "0.3.0"
+description = "Validated multi-engine derivatives pricer: FX & equity options, OIS multi-curve, Indian (NSE/CCIL) market conventions"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Krish-PiTheta (Pi-Theta Analytics & Consulting LLP)"}]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+keywords = ["derivatives", "option pricing", "quantitative finance", "monte carlo", "finite difference", "yield curve", "NSE", "INR"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Development Status :: 3 - Alpha",
+]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.5", "matplotlib>=3.7"]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/Krish-PiTheta/Derivatives-Pricer"
+Documentation = "https://github.com/Krish-PiTheta/Derivatives-Pricer/blob/main/docs/TECHNICAL.md"
+
+[project.gui-scripts]
+derivpricer-gui = "gui.app:main"
+
+[tool.setuptools.packages.find]
+include = ["derivpricer*", "gui*"]
+
+[tool.setuptools.package-data]
+"derivpricer.market" = ["data/*.json"]
+"derivpricer.india" = ["data/*.json"]
