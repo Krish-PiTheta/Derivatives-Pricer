@@ -1,5 +1,5 @@
 # Derivatives Pricer
-
+<img src="assets/3-GitHub-README-logo.svg" alt="Pi-Theta Analytics & Consulting LLP" width="360">
 [![tests](https://github.com/Krish-PiTheta/Derivatives-Pricer/actions/workflows/tests.yml/badge.svg)](https://github.com/Krish-PiTheta/Derivatives-Pricer/actions/workflows/tests.yml)
 ![python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
