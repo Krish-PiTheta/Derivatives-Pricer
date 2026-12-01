@@ -47,4 +47,4 @@ if [ "$1" = "--with-claude" ]; then
   fi
 fi
 
-exec "$PY" main.py >> "$LOG" 2>&1
+exec "$PY" -m derivpricer.gui.app >> "$LOG" 2>&1

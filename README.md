@@ -1,8 +1,9 @@
 # Derivatives Pricer
-<img src="assets/3-GitHub-README-logo.svg" alt="Pi-Theta Analytics & Consulting LLP" width="360">
-[![tests](https://github.com/Krish-PiTheta/Derivatives-Pricer/actions/workflows/tests.yml/badge.svg)](https://github.com/Krish-PiTheta/Derivatives-Pricer/actions/workflows/tests.yml)
+<img src="https://raw.githubusercontent.com/pi-theta-analytics-consulting/Derivatives-Pricer/main/assets/3-GitHub-README-logo.svg" alt="Pi-Theta Analytics & Consulting LLP" width="360">
+
+[![tests](https://github.com/pi-theta-analytics-consulting/Derivatives-Pricer/actions/workflows/tests.yml/badge.svg)](https://github.com/pi-theta-analytics-consulting/Derivatives-Pricer/actions/workflows/tests.yml)
 ![python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)
-[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/pi-theta-analytics-consulting/Derivatives-Pricer/blob/main/LICENSE)
 
 A validated, multi-engine derivatives pricing workbench in Python for FX and equity options, with
 OIS / multi-curve discounting under collateral (USD, EUR, JPY, INR), **Indian-market support (NSE
@@ -11,17 +12,18 @@ and a PySide6 desktop GUI.
 
 Every engine is cross-checked against published benchmarks (Hull, Haug) and no-arbitrage
 identities in 83 automated tests. Models, numerics and limitations are documented in
-[docs/TECHNICAL.md](docs/TECHNICAL.md).
+[docs/TECHNICAL.md](https://github.com/pi-theta-analytics-consulting/Derivatives-Pricer/blob/main/docs/TECHNICAL.md).
 
-![Results: USDINR up-and-out call priced on the multi-curve set](docs/screenshots/results.png)
+![Results: USDINR up-and-out call priced on the multi-curve set](https://raw.githubusercontent.com/pi-theta-analytics-consulting/Derivatives-Pricer/main/docs/screenshots/results.png)
 
 | India (NSE) tab | Multi-curve builder | Price vs spot |
 |---|---|---|
-| ![India NSE tab](docs/screenshots/india_nse.png) | ![Multi-curve builder](docs/screenshots/multicurve.png) | ![Chart](docs/screenshots/charts.png) |
+| ![India NSE tab](https://raw.githubusercontent.com/pi-theta-analytics-consulting/Derivatives-Pricer/main/docs/screenshots/india_nse.png) | ![Multi-curve builder](https://raw.githubusercontent.com/pi-theta-analytics-consulting/Derivatives-Pricer/main/docs/screenshots/multicurve.png) | ![Chart](https://raw.githubusercontent.com/pi-theta-analytics-consulting/Derivatives-Pricer/main/docs/screenshots/charts.png) |
 
-> **Status:** Phase 1 (v0.3.0) of a six-phase [roadmap](docs/ROADMAP.md). A research and
-> learning tool, not production software: no calendars/day counts yet, smile not in the
-> dynamics, and the bundled market quotes are illustrative.
+> **Status:** v0.3.1, Phase 1 of a six-phase [roadmap](https://github.com/pi-theta-analytics-consulting/Derivatives-Pricer/blob/main/docs/ROADMAP.md) complete. A research and
+> learning tool, not production software: dated calendars and day counts cover INR only so
+> far (other currencies in Phase 2), smile is not in the dynamics, and the bundled market
+> quotes are illustrative. See the [changelog](https://github.com/pi-theta-analytics-consulting/Derivatives-Pricer/blob/main/CHANGELOG.md).
 
 ## Install and run
 
@@ -38,11 +40,15 @@ python examples/multicurve.py  # multi-curve build and FX options on it
 python examples/india_nse.py   # NSE expiries, INR curves, NIFTY and USDINR options
 ```
 
-Or install it as a package straight from GitHub:
+Or install it as a package from PyPI (or straight from GitHub):
 
 ```bash
-pip install "derivpricer[gui] @ git+https://github.com/Krish-PiTheta/Derivatives-Pricer"
-derivpricer-gui                # launch the GUI
+pip install derivpricer          # library only (NumPy, SciPy)
+pip install "derivpricer[gui]"   # library + desktop GUI (PySide6, matplotlib)
+derivpricer-gui                  # launch the GUI
+
+# latest main from GitHub instead of PyPI:
+pip install "derivpricer[gui] @ git+https://github.com/pi-theta-analytics-consulting/Derivatives-Pricer"
 ```
 
 On Linux or Windows (WSL/WSLg), `./launch_pricer.sh` starts the GUI; it uses `$PRICER_PYTHON`
@@ -85,7 +91,7 @@ if set. Add `--with-claude` to also open a Claude Code terminal in the project f
 ## Project layout
 
 ```
-derivpricer/          pricing library (no GUI dependency)
+derivpricer/          pricing library (core imports only NumPy/SciPy)
   market/             curves, bootstrapping, multi-curve, vol surfaces, MarketData
     data/             sample multi-curve quotes (illustrative)
   products/           product definitions (payoffs as data)
@@ -94,7 +100,7 @@ derivpricer/          pricing library (no GUI dependency)
   dates.py            calendars, day counts, tenors, schedules
   india/              NSE contracts, INR curves, data/india_market.json
   pricing.py          engine registry and price() facade
-gui/                  PySide6 application (multicurve_tab.py, india_tab.py)
+  gui/                PySide6 application, optional [gui] extra (multicurve_tab.py, india_tab.py)
 tests/                benchmark tests
 examples/             scripted usage (quickstart, multi-curve, India/NSE)
 docs/ROADMAP.md       phase plan
@@ -159,10 +165,10 @@ live data**: load your own via the GUI (Multi-Curve tab → Load JSON) or
 
 1. Define a frozen dataclass in `derivpricer/products/` with a vectorised `payoff(S)`.
 2. Add the class to `supported` of each engine that can price it (FD and MC usually work straight away through `payoff`).
-3. Add it to `PRODUCTS` and `_build_product()` in `gui/main_window.py`.
+3. Add it to `PRODUCTS` and `_build_product()` in `derivpricer/gui/main_window.py`.
 4. Add a benchmark test.
 
 ## Licence and author
 
-MIT licence (see [LICENSE](LICENSE)). Built by [Krish-PiTheta](https://github.com/Krish-PiTheta),
+MIT licence (see [LICENSE](https://github.com/pi-theta-analytics-consulting/Derivatives-Pricer/blob/main/LICENSE)). Built by [Krish-PiTheta](https://github.com/Krish-PiTheta),
 Pi-Theta Analytics & Consulting LLP, with AI assistance (Claude Code).

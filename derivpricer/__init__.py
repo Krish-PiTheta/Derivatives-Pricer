@@ -9,4 +9,4 @@ from .products import *  # noqa: F401,F403
 from .engines import *  # noqa: F401,F403
 from .pricing import price, available_engines, make_engine, PricingResult, ENGINE_REGISTRY  # noqa: F401
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"

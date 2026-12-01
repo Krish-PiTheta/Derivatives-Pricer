@@ -12,7 +12,7 @@ def main():
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
     app.setApplicationName("Derivatives Pricer")
-    icon = Path(__file__).resolve().parent.parent / "assets" / "pricer_icon.png"
+    icon = Path(__file__).resolve().parent / "assets" / "pricer_icon.png"
     if icon.exists():
         app.setWindowIcon(QIcon(str(icon)))
     win = MainWindow()

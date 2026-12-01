@@ -64,7 +64,7 @@ combinations by revaluation.
 | `derivpricer/engines` | Valuation methods | None |
 | `derivpricer/risk` | Bump-and-revalue Greeks | None |
 | `derivpricer/pricing.py` | Engine registry and the `price()` facade | None |
-| `gui/` | PySide6 desktop application; background pricing via `QThreadPool` | PySide6, matplotlib |
+| `derivpricer/gui` | PySide6 desktop application; background pricing via `QThreadPool` | PySide6, matplotlib |
 
 Design rules:
 
@@ -74,8 +74,9 @@ Design rules:
 * **Payoffs as data.** Each product exposes `payoff(S)`, vectorised over NumPy arrays.
   Numerical engines (FD, MC) price any product through its payoff, so a new European-style
   product usually works in FD and MC without engine changes.
-* **No GUI in the library.** `derivpricer` imports only NumPy and SciPy and can run in
-  batch jobs, notebooks or services.
+* **No GUI in the library.** The core `derivpricer` packages import only NumPy and SciPy and
+  can run in batch jobs, notebooks or services. The GUI lives in the `derivpricer.gui`
+  subpackage, which is never imported by the core and needs the `[gui]` extra.
 
 ---
 
@@ -524,7 +525,7 @@ Price plus all Greeks (11 valuations): FD barrier ≈ 0.3 s, MC barrier ≈ 3.6 
    `payoff(S)`, a `label` and any `validate()` checks.
 2. Add it to `supported` in each engine that can price it. FD and MC usually price new
    European-style payoffs through `payoff` unchanged.
-3. Add it to `PRODUCTS` and `_build_product()` in `gui/main_window.py`.
+3. Add it to `PRODUCTS` and `_build_product()` in `derivpricer/gui/main_window.py`.
 4. Add a benchmark test against a published value or an identity.
 
 **New engine**
